@@ -1864,11 +1864,65 @@ body {
 .cvp-xdesc li::before { content: ''; position: absolute; left: 0; top: 6px; width: 4px; height: 4px; border-radius: 50%; background: var(--green-soft); }
 
 @media print {
+  /* Hide all UI chrome */
   .sidebar, .back-btn, .cvp-toolbar, .cvp-hint { display: none !important; }
   .app { grid-template-columns: 1fr !important; }
-  .main { padding: 0 !important; overflow: visible !important; }
+  .main { padding: 0 !important; overflow: visible !important; background: #fff !important; }
   .cvp { padding: 0 !important; background: #fff !important; }
-  .cvp-sheet { box-shadow: none !important; border-radius: 0 !important; width: 100%; min-height: auto; }
+
+  /* A4 single-page constraints */
+  @page { size: A4 portrait; margin: 0; }
+  html, body { width: 210mm; height: 297mm; overflow: hidden; background: #fff !important; }
+
+  /* Sheet fills exactly one page */
+  .cvp-sheet {
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    width: 210mm !important;
+    height: 297mm !important;
+    min-height: unset !important;
+    max-height: 297mm !important;
+    overflow: hidden !important;
+    page-break-after: avoid !important;
+    break-after: avoid !important;
+  }
+
+  /* Tighter column */
+  .cvp-left { padding-bottom: 0 !important; }
+  .cvp-photo { height: 190px !important; }
+  .cvp-left-inner { padding: 14px 18px 0 !important; }
+  .cvp-block { margin-top: 14px !important; }
+  .cvp-block:first-child { margin-top: 14px !important; }
+  .cvp-h { margin-bottom: 7px !important; }
+  .cvp-line { margin-bottom: 6px !important; font-size: 11px !important; }
+  .cvp-skill-cat { margin-bottom: 8px !important; }
+  .cvp-cat { margin-bottom: 4px !important; font-size: 10.5px !important; }
+  .cvp-tag { font-size: 9px !important; padding: 2px 6px !important; }
+  .cvp-soft { font-size: 10px !important; line-height: 1.5 !important; }
+  .cvp-lang { margin-bottom: 5px !important; font-size: 11px !important; }
+  .cvp-dot { width: 6px !important; height: 6px !important; }
+  .cvp-cert { margin-bottom: 5px !important; font-size: 10.5px !important; }
+  .cvp-interest { margin-bottom: 5px !important; font-size: 11px !important; }
+
+  /* Tighter right column */
+  .cvp-right { padding: 22px 28px 16px !important; }
+  .cvp-name { font-size: 36px !important; margin: 0 0 6px !important; }
+  .cvp-role { font-size: 10px !important; padding: 5px 12px !important; margin-top: 6px !important; }
+  .cvp-profile { font-size: 11.5px !important; margin: 12px 0 2px !important; line-height: 1.5 !important; }
+  .cvp-section { margin-top: 16px !important; }
+  .cvp-rh { font-size: 12px !important; margin-bottom: 10px !important; padding-bottom: 6px !important; }
+  .cvp-xp { margin-bottom: 10px !important; }
+  .cvp-xtitle { font-size: 12.5px !important; }
+  .cvp-xorg { font-size: 11px !important; }
+  .cvp-xdesc { margin-top: 4px !important; }
+  .cvp-xdesc li { font-size: 10.5px !important; margin-bottom: 2px !important; line-height: 1.4 !important; }
+
+  /* Prevent any page break inside the sheet */
+  .cvp-sheet, .cvp-left, .cvp-right,
+  .cvp-section, .cvp-xp, .cvp-block {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
 }
 
 @media (max-width: 700px) {

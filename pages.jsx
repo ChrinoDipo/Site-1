@@ -541,7 +541,7 @@ function CVPage({ onNav }) {
               <div className="cvp-line"><Icon.mail /><a href="mailto:chrinodipo@gmail.com">chrinodipo@gmail.com</a></div>
               <div className="cvp-line"><Icon.phone /><span>07 49 21 38 16</span></div>
               <div className="cvp-line"><Icon.pin /><span>Nantes, France</span></div>
-              <div className="cvp-line"><Icon.linkedin /><a href="https://www.linkedin.com/in/dipo-chrino" target="_blank" rel="noreferrer">linkedin.com/in/dipo-chrino</a></div>
+              <div className="cvp-line"><Icon.linkedin /><a href="https://www.linkedin.com/in/dipo-chrino-recherche-alternance" target="_blank" rel="noreferrer">linkedin.com/in/dipo-chrino-ra</a></div>
             </div>
 
             <div className="cvp-block">
@@ -658,14 +658,33 @@ function CVPage({ onNav }) {
 }
 
 /* ---------- Contact ---------- */
-function ContactPage() {
-  const onSubmit = (e) => {
+function ContactPage({ onNav }) {
+  const [status, setStatus] = React.useState('idle'); // idle | sending | ok | error
+
+  const onSubmit = async (e) => {
     e.preventDefault();
-    const btn = e.target.querySelector('.submit-btn');
-    const original = btn.innerHTML;
-    btn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Message prêt à envoyer';
-    btn.style.background = 'var(--green)';
-    setTimeout(() => {btn.innerHTML = original;btn.style.background = '';e.target.reset();}, 2400);
+    setStatus('sending');
+    const form = e.target;
+    const data = new FormData(form);
+    try {
+      const res = await fetch('https://formsubmit.co/ajax/chrinodipo@gmail.com', {
+        method: 'POST',
+        headers: { 'Accept': 'application/json' },
+        body: data,
+      });
+      const json = await res.json();
+      if (json.success === 'true' || json.success === true) {
+        setStatus('ok');
+        form.reset();
+        setTimeout(() => setStatus('idle'), 4000);
+      } else {
+        setStatus('error');
+        setTimeout(() => setStatus('idle'), 4000);
+      }
+    } catch (err) {
+      setStatus('error');
+      setTimeout(() => setStatus('idle'), 4000);
+    }
   };
 
   return (
@@ -689,20 +708,20 @@ function ContactPage() {
               <div className="val">07 49 21 38 16</div>
             </div>
           </a>
-          <a href="https://www.linkedin.com/in/dipo-chrino" target="_blank" rel="noreferrer" className="contact-card">
+          <a href="https://www.linkedin.com/in/dipo-chrino-recherche-alternance" target="_blank" rel="noreferrer" className="contact-card">
             <div className="icon"><Icon.linkedin /></div>
             <div>
               <div className="label">LinkedIn</div>
               <div className="val">Chrino DIPO</div>
             </div>
           </a>
-          <a href="#" onClick={(e) => {e.preventDefault();onNav('cv');}} className="contact-card">
+          <button onClick={() => onNav('cv')} className="contact-card" style={{ background: 'none', border: '1px solid var(--line)', cursor: 'pointer', textAlign: 'left', width: '100%', fontFamily: 'inherit' }}>
             <div className="icon"><Icon.download /></div>
             <div>
               <div className="label">Curriculum</div>
               <div className="val">Voir / télécharger mon CV</div>
             </div>
-          </a>
+          </button>
           <div className="contact-card" style={{ cursor: 'default' }}>
             <div className="icon"><Icon.pin /></div>
             <div>
@@ -713,29 +732,45 @@ function ContactPage() {
         </div>
 
         <form className="contact-form" onSubmit={onSubmit}>
+          <input type="hidden" name="_captcha" value="false"/>
+          <input type="hidden" name="_subject" value="Nouveau message depuis le portfolio — Chrino DIPO"/>
+          <input type="hidden" name="_template" value="table"/>
           <div className="field">
             <label>Nom</label>
-            <input type="text" name="name" placeholder="Votre nom" required />
+            <input type="text" name="name" placeholder="Votre nom" required/>
           </div>
           <div className="field">
             <label>Email</label>
-            <input type="email" name="email" placeholder="vous@entreprise.com" required />
+            <input type="email" name="email" placeholder="vous@entreprise.com" required/>
           </div>
           <div className="field">
             <label>Entreprise</label>
-            <input type="text" name="company" placeholder="Nom de votre structure" />
+            <input type="text" name="company" placeholder="Nom de votre structure"/>
           </div>
           <div className="field">
             <label>Message</label>
             <textarea name="message" placeholder="Le contexte, le projet, l'opportunité..." rows="4" required></textarea>
           </div>
-          <button type="submit" className="submit-btn">
-            Envoyer <Icon.arrow />
+          <button type="submit" className="submit-btn" disabled={status === 'sending'}>
+            {status === 'idle'    && <React.Fragment>Envoyer <Icon.arrow/></React.Fragment>}
+            {status === 'sending' && 'Envoi en cours…'}
+            {status === 'ok'      && <React.Fragment><Icon.check/> Message envoyé !</React.Fragment>}
+            {status === 'error'   && 'Erreur — réessayez'}
           </button>
+          {status === 'ok' && (
+            <p style={{ marginTop: 10, fontSize: 13, color: 'var(--green)', fontWeight: 600 }}>
+              ✓ Votre message a bien été envoyé à chrinodipo@gmail.com
+            </p>
+          )}
+          {status === 'error' && (
+            <p style={{ marginTop: 10, fontSize: 13, color: '#C0392B', fontWeight: 600 }}>
+              Une erreur s'est produite. Contactez-moi directement par email.
+            </p>
+          )}
         </form>
       </div>
-    </div>);
-
+    </div>
+  );
 }
 
 /* ---------- Curious bonus ---------- */

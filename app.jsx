@@ -121,7 +121,7 @@ function Sidebar({ current, onNav }) {
 
       <div className="sb-group">
         <div className="sb-group-label">Réseaux <span className="dot"></span></div>
-        <a className="sb-link" href="https://www.linkedin.com/in/dipo-chrino" target="_blank" rel="noreferrer">
+        <a className="sb-link" href="https://www.linkedin.com/in/dipo-chrino-recherche-alternance" target="_blank" rel="noreferrer">
           <Icon.linkedin /> <span className="lbl">LinkedIn</span>
           <span className="ext"><Icon.external /></span>
         </a>
