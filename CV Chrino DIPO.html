@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>CV · Chrino DIPO — Alternant Méthodes Industrielles</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#EEEBE0; --card:#F8F6EE; --beige:#ECE5D2;
+    --green:#1F4A36; --green-deep:#163728; --green-soft:#2D6748;
+    --sage:#94A88E; --sage-soft:#C9D4C1; --sage-glow:#B7CCAE;
+    --ink:#1A1F1C; --ink-soft:#2E3531; --muted:#6E756F; --line:#d9d4c4;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;background:var(--bg);
+    font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:var(--ink);
+    -webkit-font-smoothing:antialiased;}
+  .serif{font-family:'Instrument Serif',serif;}
+
+  /* ---- Screen shell ---- */
+  .screen{min-height:100vh;display:flex;flex-direction:column;align-items:center;
+    padding:40px 20px 80px;gap:22px;
+    background:
+      radial-gradient(900px 500px at 50% 0%, rgba(148,168,142,0.18), transparent 60%),
+      var(--bg);}
+  .toolbar{display:flex;gap:12px;align-items:center;}
+  .print-btn{display:inline-flex;align-items:center;gap:9px;border:none;cursor:pointer;
+    font-family:inherit;font-weight:700;font-size:14px;letter-spacing:-0.01em;
+    padding:12px 22px;border-radius:999px;background:var(--ink);color:#fff;
+    box-shadow:0 12px 22px -12px rgba(26,31,28,0.5);transition:transform .3s,background .3s;}
+  .print-btn:hover{transform:translateY(-2px);background:var(--green-deep);}
+  .print-btn.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line);}
+  .print-btn.ghost:hover{background:#fff;}
+  .print-hint{color:var(--muted);font-size:12.5px;}
+
+  /* ---- A4 sheet ---- */
+  .sheet{
+    width:794px;min-height:1123px;background:#fff;
+    box-shadow:0 40px 90px -40px rgba(31,74,54,0.30), 0 10px 30px -20px rgba(26,31,28,0.2);
+    display:grid;grid-template-columns:290px 1fr;overflow:hidden;border-radius:6px;
+  }
+
+  /* ---- Left column ---- */
+  .col-left{background:var(--green-deep);color:#fff;padding:0 0 30px;position:relative;}
+  .col-left::before{content:'';position:absolute;inset:0;
+    background:radial-gradient(420px 260px at 20% 0%, rgba(148,168,142,0.22), transparent 70%);
+    pointer-events:none;}
+  .cv-photo{width:100%;height:250px;object-fit:cover;object-position:center 22%;
+    filter:saturate(1.05);}
+  .left-inner{padding:24px 26px 0;position:relative;}
+
+  .left-block{margin-top:26px;}
+  .left-block:first-child{margin-top:22px;}
+  .left-h{font-size:12px;font-weight:800;letter-spacing:0.16em;text-transform:uppercase;
+    color:var(--sage-glow);margin:0 0 12px;display:flex;align-items:center;gap:9px;}
+  .left-h svg{width:15px;height:15px;}
+
+  .contact-line{display:flex;align-items:flex-start;gap:10px;font-size:12.5px;
+    color:#EAF0E8;line-height:1.4;margin-bottom:10px;word-break:break-word;}
+  .contact-line svg{width:15px;height:15px;flex-shrink:0;color:var(--sage-glow);margin-top:1px;}
+  .contact-line a{color:#EAF0E8;text-decoration:none;}
+
+  .skill-cat{margin-bottom:14px;}
+  .skill-cat .cat{font-size:12px;font-weight:700;color:#fff;margin-bottom:6px;}
+  .tags{display:flex;flex-wrap:wrap;gap:5px;}
+  .tag{font-size:10.5px;font-weight:600;padding:3px 9px;border-radius:999px;
+    background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.18);color:#EAF0E8;}
+
+  .soft-line{font-size:12px;color:#EAF0E8;line-height:1.7;}
+
+  .lang-row{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;
+    color:#EAF0E8;margin-bottom:9px;}
+  .lang-dots{display:flex;gap:4px;}
+  .dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,0.25);}
+  .dot.on{background:var(--sage-glow);}
+
+  .cert-mini{font-size:12px;color:#EAF0E8;line-height:1.4;margin-bottom:9px;
+    display:flex;gap:9px;align-items:flex-start;}
+  .cert-mini svg{width:14px;height:14px;color:var(--sage-glow);flex-shrink:0;margin-top:1px;}
+  .cert-mini b{color:#fff;font-weight:700;}
+
+  .interest-row{display:flex;align-items:center;gap:9px;font-size:12.5px;color:#EAF0E8;margin-bottom:9px;}
+  .interest-row svg{width:15px;height:15px;color:var(--sage-glow);}
+
+  /* ---- Right column ---- */
+  .col-right{padding:34px 36px 30px;}
+  .cv-name{font-family:'Instrument Serif',serif;font-size:46px;line-height:1;color:var(--green);
+    margin:0;letter-spacing:-0.01em;}
+  .cv-role{margin-top:10px;display:inline-flex;align-items:center;gap:8px;
+    font-size:11.5px;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;
+    white-space:nowrap;color:#fff;background:var(--green);padding:8px 16px;border-radius:999px;}
+  .cv-profile{margin:20px 0 4px;font-size:13px;line-height:1.6;color:var(--ink-soft);}
+  .cv-profile strong{color:var(--green-deep);font-weight:700;}
+
+  .r-block{margin-top:26px;}
+  .r-h{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:800;
+    letter-spacing:-0.01em;color:var(--green-deep);margin:0 0 14px;
+    padding-bottom:9px;border-bottom:2px solid var(--sage-soft);}
+  .r-h svg{width:18px;height:18px;color:var(--green);}
+
+  .xp{position:relative;padding-left:20px;margin-bottom:16px;}
+  .xp::before{content:'';position:absolute;left:0;top:5px;width:9px;height:9px;border-radius:50%;
+    background:var(--green);box-shadow:0 0 0 3px rgba(31,74,54,0.14);}
+  .xp::after{content:'';position:absolute;left:4px;top:16px;bottom:-12px;width:1.5px;
+    background:linear-gradient(180deg,var(--sage),transparent);}
+  .xp:last-child::after{display:none;}
+  .xp-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;}
+  .xp-title{font-size:14px;font-weight:800;color:var(--ink);letter-spacing:-0.01em;}
+  .xp-date{font-size:11px;font-weight:700;color:var(--green);white-space:nowrap;
+    text-transform:uppercase;letter-spacing:0.06em;}
+  .xp-org{font-size:12.5px;color:var(--muted);font-weight:600;margin-top:1px;}
+  .xp-desc{margin:7px 0 0;padding:0;list-style:none;}
+  .xp-desc li{position:relative;padding-left:14px;font-size:12px;line-height:1.5;
+    color:var(--ink-soft);margin-bottom:4px;}
+  .xp-desc li::before{content:'';position:absolute;left:0;top:7px;width:4px;height:4px;
+    border-radius:50%;background:var(--green-soft);}
+
+  .edu{margin-bottom:14px;}
+  .edu .xp-title{font-size:13.5px;}
+
+  /* ---- Print ---- */
+  @media print{
+    @page{size:A4;margin:0;}
+    html,body{background:#fff;}
+    .screen{padding:0;gap:0;}
+    .toolbar,.print-hint{display:none !important;}
+    .sheet{box-shadow:none;border-radius:0;width:210mm;min-height:297mm;}
+  }
+  @media(max-width:840px){
+    .sheet{width:100%;grid-template-columns:1fr;}
+    .cv-photo{height:300px;}
+  }
+</style>
+</head>
+<body>
+<div class="screen">
+  <div class="toolbar">
+    <button class="print-btn" onclick="window.print()">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+      Imprimer / Enregistrer en PDF
+    </button>
+    <a class="print-btn ghost" href="Portfolio.html">← Retour au portfolio</a>
+  </div>
+  <div class="print-hint">Format A4 · Cmd/Ctrl + P pour enregistrer en PDF</div>
+
+  <div class="sheet">
+    <!-- LEFT -->
+    <aside class="col-left">
+      <img class="cv-photo" src="assets/chrino.png" alt="Chrino DIPO"/>
+      <div class="left-inner">
+
+        <div class="left-block">
+          <h2 class="left-h">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            Contact
+          </h2>
+          <div class="contact-line">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="M4 7l8 6 8-6"/></svg>
+            <a href="mailto:chrinodipo@gmail.com">chrinodipo@gmail.com</a>
+          </div>
+          <div class="contact-line">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.37 1.9.72 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.35 1.85.59 2.81.72A2 2 0 0 1 22 16.92z"/></svg>
+            07 49 21 38 16
+          </div>
+          <div class="contact-line">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Nantes, France
+          </div>
+          <div class="contact-line">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 2h-17A1.5 1.5 0 0 0 2 3.5v17A1.5 1.5 0 0 0 3.5 22h17a1.5 1.5 0 0 0 1.5-1.5v-17A1.5 1.5 0 0 0 20.5 2zM8 19H5v-9h3zM6.5 8.25A1.75 1.75 0 1 1 8.3 6.5a1.78 1.78 0 0 1-1.8 1.75zM19 19h-3v-4.74c0-1.42-.6-1.93-1.38-1.93A1.74 1.74 0 0 0 13 14.19a.66.66 0 0 0 0 .14V19h-3v-9h2.9v1.3a3.11 3.11 0 0 1 2.7-1.4c1.55 0 3.36.86 3.36 3.66z"/></svg>
+            <a href="https://www.linkedin.com/in/dipo-chrino-recherche-alternance" target="_blank" rel="noreferrer">dipo-chrino-recherche-alternance</a>
+          </div>
+        </div>
+
+        <div class="left-block">
+          <h2 class="left-h">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 8 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            Compétences
+          </h2>
+          <div class="skill-cat">
+            <div class="cat">Qualité</div>
+            <div class="tags"><span class="tag">ISO 9001</span><span class="tag">Audit qualité</span><span class="tag">Non-conformités</span><span class="tag">GED</span></div>
+          </div>
+          <div class="skill-cat">
+            <div class="cat">Lean & amélioration continue</div>
+            <div class="tags"><span class="tag">PDCA</span><span class="tag">Ishikawa</span><span class="tag">5 Pourquoi</span><span class="tag">QQOQCP</span><span class="tag">Kaizen</span></div>
+          </div>
+          <div class="skill-cat">
+            <div class="cat">Production & logistique</div>
+            <div class="tags"><span class="tag">Ordonnancement</span><span class="tag">Gestion des stocks</span><span class="tag">Flux</span></div>
+          </div>
+          <div class="skill-cat">
+            <div class="cat">Gestion de projet</div>
+            <div class="tags"><span class="tag">Gantt</span><span class="tag">Analyse de risques</span><span class="tag">RASCI</span></div>
+          </div>
+          <div class="skill-cat">
+            <div class="cat">Outils numériques</div>
+            <div class="tags"><span class="tag">Excel</span><span class="tag">Power BI</span><span class="tag">Access</span><span class="tag">SharePoint</span><span class="tag">FlexSim</span></div>
+          </div>
+        </div>
+
+        <div class="left-block">
+          <h2 class="left-h">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.7 5.3L19 9l-5.3 1.7L12 16l-1.7-5.3L5 9l5.3-1.7L12 2z"/></svg>
+            Savoir-être
+          </h2>
+          <div class="soft-line">Travail d'équipe · Communication · Autonomie · Esprit d'analyse · Rigueur · Adaptabilité · Force de proposition · Organisation · Esprit critique</div>
+        </div>
+
+        <div class="left-block">
+          <h2 class="left-h">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20z"/></svg>
+            Langues
+          </h2>
+          <div class="lang-row"><span>Français — natif</span><span class="lang-dots"><i class="dot on"></i><i class="dot on"></i><i class="dot on"></i><i class="dot on"></i><i class="dot on"></i></span></div>
+          <div class="lang-row"><span>Anglais</span><span class="lang-dots"><i class="dot on"></i><i class="dot on"></i><i class="dot on"></i><i class="dot"></i><i class="dot"></i></span></div>
+          <div class="lang-row"><span>Espagnol</span><span class="lang-dots"><i class="dot on"></i><i class="dot on"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i></span></div>
+        </div>
+
+        <div class="left-block">
+          <h2 class="left-h">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
+            Certifications
+          </h2>
+          <div class="cert-mini"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg><span><b>Lean Six Sigma — Green Belt</b> · 2026</span></div>
+          <div class="cert-mini"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg><span><b>Certification INRS</b> · 2026</span></div>
+          <div class="cert-mini"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg><span><b>Lean Six Sigma — Yellow Belt</b> · 2025</span></div>
+        </div>
+
+        <div class="left-block">
+          <h2 class="left-h">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="12 7 16 11 14 16 10 16 8 11"/></svg>
+            Centres d'intérêt
+          </h2>
+          <div class="interest-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="12 7 16 11 14 16 10 16 8 11"/></svg> Football — 10 ans, niveau régional</div>
+          <div class="interest-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/></svg> Théâtre — troupe locale</div>
+        </div>
+
+      </div>
+    </aside>
+
+    <!-- RIGHT -->
+    <main class="col-right">
+      <h1 class="cv-name">Chrino DIPO</h1>
+      <div class="cv-role">Alternant Méthodes Industrielles</div>
+
+      <p class="cv-profile">
+        Étudiant en <strong>BUT QLIO</strong> à l'IUT de Nantes, à la recherche d'une <strong>alternance
+        en Méthodes Industrielles</strong>. Passionné par l'<strong>amélioration continue</strong>, la
+        <strong> qualité</strong> et l'organisation de la production, j'allie rigueur, esprit d'analyse et
+        expérience terrain pour rendre les organisations plus performantes.
+      </p>
+
+      <section class="r-block">
+        <h2 class="r-h">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+          Expériences professionnelles
+        </h2>
+
+        <div class="xp">
+          <div class="xp-top">
+            <span class="xp-title">Stagiaire Qualité</span>
+            <span class="xp-date">Jan — Mars 2026</span>
+          </div>
+          <div class="xp-org">MCI SAS · Nantes</div>
+          <ul class="xp-desc">
+            <li>Mise en place d'une gestion documentaire structurée et centralisée sur SharePoint</li>
+            <li>Standardisation des documents qualité (procédures, modes opératoires, enregistrements)</li>
+            <li>Création d'une boîte à outils qualité partagée à toute l'organisation</li>
+            <li>Résultats : meilleure accessibilité documentaire, gain de temps et communication interne renforcée</li>
+          </ul>
+        </div>
+
+        <div class="xp">
+          <div class="xp-top">
+            <span class="xp-title">Préparateur de commandes</span>
+            <span class="xp-date">Avr — Juil 2025</span>
+          </div>
+          <div class="xp-org">TerreAzur · Agroalimentaire frais</div>
+          <ul class="xp-desc">
+            <li>Préparation et contrôle qualité de commandes en flux tendus</li>
+            <li>Gestion de stock, conditionnement et expédition de produits frais</li>
+            <li>Acquis : rythme industriel, rigueur et culture de la cadence</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="r-block">
+        <h2 class="r-h">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5a6 6 0 0 0 12 0v-5"/></svg>
+          Formation
+        </h2>
+
+        <div class="edu xp">
+          <div class="xp-top">
+            <span class="xp-title">BUT QLIO — Management de la Production</span>
+            <span class="xp-date">2024 — 2027</span>
+          </div>
+          <div class="xp-org">IUT de Nantes</div>
+          <ul class="xp-desc">
+            <li>Qualité, Logistique Industrielle et Organisation · pilotage de la performance</li>
+          </ul>
+        </div>
+
+        <div class="edu xp">
+          <div class="xp-top">
+            <span class="xp-title">Baccalauréat STI2D</span>
+            <span class="xp-date">2021 — 2024</span>
+          </div>
+          <div class="xp-org">Lycée Livet · Nantes</div>
+          <ul class="xp-desc">
+            <li>Sciences et Technologies de l'Industrie et du Développement Durable</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="r-block">
+        <h2 class="r-h">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+          Projets marquants
+        </h2>
+        <div class="xp">
+          <div class="xp-top"><span class="xp-title">Gestion documentaire — MCI SAS</span></div>
+          <ul class="xp-desc"><li>Structuration, standardisation et centralisation de la documentation qualité</li></ul>
+        </div>
+        <div class="xp">
+          <div class="xp-top"><span class="xp-title">EPI connectés — Hall QLIO</span></div>
+          <ul class="xp-desc"><li>Étude de prévention des risques : faisabilité d'équipements de protection connectés</li></ul>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+</body>
+</html>
